@@ -9,35 +9,26 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 export default function App() {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center bg-background">
-      <Text className="text-xl font-bold text-success">
-        Welcome to Nativewind!
-      </Text>
+    <SafeAreaView className="flex-1  bg-background p-4">
+      <Text className="text-5xl  text-primary font-sans-bold mb-3">HOME</Text>
       <Link
         href="/Onboarding"
-        className="bg-on-background rounded-md text-surface py-3 px-4 my-2"
+        className="bg-on-background rounded-md w-full text-surface font-sans-bold py-5 px-4 my-2 "
       >
         Go to Onboarding
       </Link>
 
       <Link
         href="/(auth)/Signup"
-        className="bg-on-background rounded-md text-surface py-3 px-4 my-2"
+        className="bg-on-background w-full rounded-md text-surface font-sans-bold py-5 px-4 my-2"
       >
         Go to Sign up
       </Link>
       <Link
         href="/(auth)/Signin"
-        className="bg-on-background rounded-md text-surface py-3 px-4 my-2"
+        className="bg-on-background rounded-md w-full text-surface font-sans-bold py-5 px-4 my-2"
       >
         Go to Sign In
-      </Link>
-
-      <Link href="/subscription/spotify">Spotify</Link>
-      <Link
-        href={{ pathname: "/subscription/[id]", params: { id: "chat-gpt" } }}
-      >
-        Chat GPT
       </Link>
     </SafeAreaView>
   );

@@ -48,7 +48,13 @@
   --color-warning: #f59e0b;
   --color-danger: #dc2626;
 
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: sans-regular;
+  --font-sans-regular: sans-regular;
+  --font-sans-bold: sans-bold;
+  --font-sans-medium: sans-medium;
+  --font-sans-semibold: sans-semibold;
+  --font-sans-extra-bold: sans-extrabold;
+  --font-sans-ligh: sans-light;
 
   --text-display: 32px;
   --text-display--line-height: 40px;
