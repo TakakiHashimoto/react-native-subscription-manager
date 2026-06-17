@@ -2,12 +2,15 @@ import { tabs } from "@/constants/data";
 import { components } from "@/constants/theme";
 import { Tabs } from "expo-router";
 import { Image, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const tabBar = components.tabBar;
 
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-const TabIcon = ({ focused, icon }: TabIconProps) => {
+const TabIcon = ({
+  focused,
+  icon,
+  color,
+}: TabIconProps & { color: string }) => {
   return (
     <View
       className={
@@ -16,11 +19,7 @@ const TabIcon = ({ focused, icon }: TabIconProps) => {
           : "items-center justify-center px-4 py-2"
       }
     >
-      <Image
-        source={icon}
-        className="h-7 w-7"
-        tintColor={focused ? "#004ac6" : "#576676"}
-      />
+      <Image source={icon} className="h-7 w-7" tintColor={color} />
     </View>
   );
 };
@@ -63,8 +62,8 @@ const TabLayout = () => {
           name={tab.name}
           options={{
             title: tab.title,
-            tabBarIcon: ({ focused }) => (
-              <TabIcon focused={focused} icon={tab.icon} />
+            tabBarIcon: ({ focused, color }) => (
+              <TabIcon focused={focused} icon={tab.icon} color={color} />
             ),
           }}
         />
