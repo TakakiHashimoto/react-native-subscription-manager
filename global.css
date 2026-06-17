@@ -1,0 +1,296 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/* =========================
+   SubTrack Theme Tokens
+========================= */
+
+@theme {
+  --color-background: #faf8ff;
+  --color-on-background: #191b23;
+
+  --color-surface: #faf8ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3fe;
+  --color-surface-container: #ededf9;
+  --color-surface-container-high: #e7e7f3;
+  --color-surface-container-highest: #e1e2ed;
+
+  --color-on-surface: #191b23;
+  --color-on-surface-variant: #434655;
+
+  --color-outline: #737686;
+  --color-outline-variant: #c3c6d7;
+
+  --color-primary: #004ac6;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2563eb;
+  --color-on-primary-container: #eeefff;
+
+  --color-secondary: #516070;
+  --color-secondary-container: #d5e4f8;
+  --color-on-secondary-container: #576676;
+
+  --color-tertiary: #943700;
+  --color-tertiary-fixed: #ffdbcd;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-soft-blue: #dbeafe;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--letter-spacing: -0.01em;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--font-weight: 500;
+
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  --spacing-container-margin: 1rem;
+  --spacing-stack-gap: 0.75rem;
+  --spacing-section-gap: 1.5rem;
+  --spacing-card-padding: 1rem;
+
+  --spacing-button-height: 3.25rem;
+  --spacing-input-height: 3rem;
+  --spacing-tab-height: 4rem;
+  --spacing-icon-slot: 2.5rem;
+}
+
+/* =========================
+   Base
+========================= */
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* =========================
+   Custom Utilities
+   These CAN be used inside @apply
+========================= */
+
+@utility card {
+  border-radius: var(--radius-xl);
+  border-width: 1px;
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  padding: var(--spacing-card-padding);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.04);
+}
+
+@utility card-soft {
+  border-radius: var(--radius-xl);
+  border-width: 1px;
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface-container-low);
+  padding: var(--spacing-card-padding);
+}
+
+@utility input {
+  height: var(--spacing-input-height);
+  border-radius: var(--radius-xl);
+  border-width: 1px;
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  padding-inline: 1rem;
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md--line-height);
+  font-weight: var(--text-body-md--font-weight);
+  color: var(--color-on-surface);
+}
+
+@utility input-focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+@utility badge {
+  border-radius: var(--radius-full);
+  padding-inline: 0.5rem;
+  padding-block: 0.125rem;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@utility button-primary {
+  height: var(--spacing-button-height);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  padding-inline: 1.25rem;
+}
+
+@utility button-secondary {
+  height: var(--spacing-button-height);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary-container);
+  padding-inline: 1.25rem;
+}
+
+@utility button-danger {
+  height: var(--spacing-button-height);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-error-container);
+  padding-inline: 1.25rem;
+}
+
+/* =========================
+   Reusable Component Classes
+========================= */
+
+@layer components {
+  .screen {
+    @apply flex-1 bg-background px-container-margin;
+  }
+
+  .section {
+    @apply gap-section-gap;
+  }
+
+  .subscription-card {
+    @apply card flex flex-row items-center gap-4;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .subscription-card:active {
+    transform: scale(0.98);
+  }
+
+  .summary-card-primary {
+    @apply rounded-3xl bg-primary-container p-4 text-on-primary-container;
+  }
+
+  .summary-card-secondary {
+    @apply card-soft text-on-secondary-container;
+  }
+
+  .search-input {
+    @apply input w-full pl-12;
+  }
+
+  .button-primary-text {
+    @apply text-body-lg font-semibold text-on-primary;
+  }
+
+  .button-secondary-text {
+    @apply text-body-lg font-semibold text-primary;
+  }
+
+  .button-danger-text {
+    @apply text-body-lg font-semibold text-error;
+  }
+
+  .chip {
+    @apply rounded-full bg-surface-container-high px-5 py-2 text-label-md text-on-surface-variant;
+  }
+
+  .chip-active {
+    @apply rounded-full bg-primary px-5 py-2 text-label-md text-on-primary;
+  }
+
+  .badge-active {
+    @apply badge bg-primary-container/10 text-primary;
+  }
+
+  .badge-yearly {
+    @apply badge bg-tertiary-fixed text-tertiary;
+  }
+
+  .badge-danger {
+    @apply badge bg-error-container text-error;
+  }
+
+  .icon-slot {
+    @apply h-12 w-12 shrink-0 items-center justify-center rounded-full;
+  }
+
+  .top-app-bar {
+    @apply sticky top-0 z-50 h-16 w-full flex-row items-center justify-between bg-background px-container-margin;
+  }
+
+  .bottom-tab-bar {
+    @apply fixed bottom-0 left-0 z-50 h-tab-height w-full flex-row items-center justify-around rounded-t-xl border-t border-outline-variant bg-surface-container-lowest px-4;
+  }
+
+  .bottom-tab-item {
+    @apply items-center justify-center px-4 py-1 text-on-secondary-container;
+  }
+
+  .bottom-tab-item-active {
+    @apply items-center justify-center rounded-full bg-secondary-container px-4 py-1 text-primary;
+  }
+}
+
+/* =========================
+   Utilities
+========================= */
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
