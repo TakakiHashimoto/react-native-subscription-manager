@@ -14,7 +14,7 @@ export const tabs: AppTab[] = [
   { name: "Settings", title: "Settings", icon: icons.setting },
 ];
 
-export const HOME_USER = { name: "Adrian | JS Mastery" };
+export const HOME_USER = { name: "Takaki Hashimoto" };
 
 export const HOME_BALANCE = {
   amount: 2489.48,

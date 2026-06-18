@@ -19,7 +19,7 @@ const TabIcon = ({
           : "items-center justify-center px-4 py-2"
       }
     >
-      <Image source={icon} className="h-7 w-7" tintColor={color} />
+      <Image source={icon} className="h-6 w-6" tintColor={color} />
     </View>
   );
 };
