@@ -1,4 +1,6 @@
 import "@/global.css";
+import { useUser } from "@clerk/expo";
+import { useMemo } from "react";
 import { FlatList, Image, Text, View } from "react-native";
 
 import ListHeading from "@/components/ListHeading";
@@ -7,11 +9,9 @@ import UpcomingSubscriptionCard from "@/components/UpcomingSubscriptionCard";
 import {
   HOME_BALANCE,
   HOME_SUBSCRIPTIONS,
-  HOME_USER,
   UPCOMING_SUBSCRIPTIONS,
 } from "@/constants/data";
 import { icons } from "@/constants/icons";
-import images from "@/constants/images";
 import { formatCurrency } from "@/lib/utils";
 import { styled } from "nativewind";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
@@ -19,6 +19,24 @@ import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 const SafeAreaView = styled(RNSafeAreaView);
 
 export default function App() {
+  const { user } = useUser();
+  const displayName = useMemo(() => {
+    if (!user) return "SubTracker user";
+    return (
+      user.fullName ||
+      user.firstName ||
+      user.primaryEmailAddress?.emailAddress ||
+      "SubTracker user"
+    );
+  }, [user]);
+
+  const initials = displayName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
   return (
     <SafeAreaView className="flex-1  bg-background p-4 gap-4">
       <FlatList
@@ -26,12 +44,23 @@ export default function App() {
           <>
             <View className="flex-row mb-2.5 items-center justify-between">
               <View className="flex-row items-center">
-                <Image
-                  source={images.avatar}
-                  className="size-16 rounded-full"
-                />
-                <Text className="ml-4 text-2xl font-sans-bold text-primary">
-                  {HOME_USER.name}
+                {user?.imageUrl ? (
+                  <Image
+                    source={{ uri: user.imageUrl }}
+                    className="size-16 rounded-full bg-surface-container"
+                  />
+                ) : (
+                  <View className="size-16 items-center justify-center rounded-full bg-primary">
+                    <Text className="font-sans-extrabold text-xl text-on-primary">
+                      {initials || "ST"}
+                    </Text>
+                  </View>
+                )}
+                <Text
+                  className="ml-4 max-w-56 text-2xl font-sans-bold text-primary"
+                  numberOfLines={1}
+                >
+                  {displayName}
                 </Text>
               </View>
               <Image source={icons.add} className="size-12" />
@@ -39,7 +68,7 @@ export default function App() {
 
             <View className="my-9 flex flex-col gap-2 px-2">
               <Text className="text-xl font-sans-bold ">
-                Good morning, {HOME_USER.name}
+                Good morning, {displayName}
               </Text>
               <Text className="font-sans-ligh text-on-surface-variant">
                 Here is your subscription summary
