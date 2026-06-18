@@ -1,8 +1,12 @@
+import { RouteLoading } from "@/components/RouteLoading";
+import { useAuth } from "@clerk/expo";
 import { tabs } from "@/constants/data";
 import { components } from "@/constants/theme";
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 import { Image, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { signInHref } from "@/lib/auth";
 
 const tabBar = components.tabBar;
 
@@ -19,13 +23,23 @@ const TabIcon = ({
           : "items-center justify-center px-4 py-2"
       }
     >
-      <Image source={icon} className="h-7 w-7" tintColor={color} />
+      <Image source={icon} className="h-6 w-6" tintColor={color} />
     </View>
   );
 };
 
 const TabLayout = () => {
   const insets = useSafeAreaInsets();
+  const { isLoaded, isSignedIn } = useAuth();
+
+  if (!isLoaded) {
+    return <RouteLoading label="Checking your session..." />;
+  }
+
+  if (!isSignedIn) {
+    return <Redirect href={signInHref} />;
+  }
+
   return (
     <Tabs
       screenOptions={{

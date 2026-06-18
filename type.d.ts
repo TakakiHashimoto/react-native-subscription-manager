@@ -23,12 +23,13 @@ declare global {
     startDate?: string;
     price: number;
     currency?: string;
+    frequency?: "Monthly" | "Yearly";
     billing: string;
     renewalDate?: string;
     color?: string;
   }
 
-  interface SubscriptionCardProps extends Omit<Subscription, "id"> {
+  interface SubscriptionCardProps extends Subscription {
     expanded: boolean;
     onPress: () => void;
     onCancelPress?: () => void;
