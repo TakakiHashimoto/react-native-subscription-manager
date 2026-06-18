@@ -1,8 +1,9 @@
 import "@/global.css";
 import { useUser } from "@clerk/expo";
-import { useMemo } from "react";
-import { FlatList, Image, Text, View } from "react-native";
+import { useMemo, useState } from "react";
+import { FlatList, Image, Pressable, Text, View } from "react-native";
 
+import CreateSubscriptionModal from "@/components/CreateSubscriptionModal";
 import ListHeading from "@/components/ListHeading";
 import SubscriptionCard from "@/components/SubscriptionCard";
 import UpcomingSubscriptionCard from "@/components/UpcomingSubscriptionCard";
@@ -20,6 +21,9 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 export default function App() {
   const { user } = useUser();
+  const [isCreateModalVisible, setIsCreateModalVisible] = useState(false);
+  const [subscriptions, setSubscriptions] =
+    useState<Subscription[]>(HOME_SUBSCRIPTIONS);
   const displayName = useMemo(() => {
     if (!user) return "SubTracker user";
     return (
@@ -36,6 +40,13 @@ export default function App() {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("");
+
+  const handleCreateSubscription = (subscription: Subscription) => {
+    setSubscriptions((currentSubscriptions) => [
+      subscription,
+      ...currentSubscriptions,
+    ]);
+  };
 
   return (
     <SafeAreaView className="flex-1  bg-background p-4 gap-4">
@@ -63,7 +74,12 @@ export default function App() {
                   {displayName}
                 </Text>
               </View>
-              <Image source={icons.add} className="size-12" />
+              <Pressable
+                hitSlop={8}
+                onPress={() => setIsCreateModalVisible(true)}
+              >
+                <Image source={icons.add} className="size-12" />
+              </Pressable>
             </View>
 
             <View className="my-9 flex flex-col gap-2 px-2">
@@ -109,7 +125,7 @@ export default function App() {
             <ListHeading title="All subscriptions" />
           </>
         )}
-        data={HOME_SUBSCRIPTIONS}
+        data={subscriptions}
         renderItem={(item) => (
           <SubscriptionCard
             {...item.item}
@@ -124,6 +140,12 @@ export default function App() {
             No subscriptions to show
           </View>
         }
+      />
+
+      <CreateSubscriptionModal
+        visible={isCreateModalVisible}
+        onClose={() => setIsCreateModalVisible(false)}
+        onCreate={handleCreateSubscription}
       />
     </SafeAreaView>
   );

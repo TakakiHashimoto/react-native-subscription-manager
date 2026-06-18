@@ -43,10 +43,7 @@ export default function SignInScreen() {
   async function handleSignIn() {
     const email = emailAddress.trim().toLowerCase();
 
-    const { error } = await signIn.password({
-      emailAddress: email,
-      password,
-    });
+    const { error } = await signIn.password({ emailAddress: email, password });
 
     if (error) {
       console.log(JSON.stringify(error, null, 2));
@@ -122,7 +119,9 @@ export default function SignInScreen() {
           />
 
           {errors.fields.code?.message ? (
-            <Text className="mb-3 text-error">{errors.fields.code.message}</Text>
+            <Text className="mb-3 text-error">
+              {errors.fields.code.message}
+            </Text>
           ) : null}
 
           <Pressable
@@ -212,7 +211,9 @@ export default function SignInScreen() {
           onPress={handleSignIn}
           disabled={isLoading || !emailAddress || !password}
           className={`items-center rounded-2xl py-4 ${
-            isLoading || !emailAddress || !password ? "bg-outline" : "bg-primary"
+            isLoading || !emailAddress || !password
+              ? "bg-outline"
+              : "bg-primary"
           }`}
         >
           {isLoading ? (

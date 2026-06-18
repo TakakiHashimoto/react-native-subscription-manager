@@ -5,18 +5,43 @@ import { Image, Pressable, Text, View } from "react-native";
 const SubscriptionCard = ({
   id,
   name,
+  plan,
+  category,
+  paymentMethod,
+  status,
+  startDate,
   price,
   currency,
   icon,
   billing,
+  renewalDate,
+  color,
+  frequency,
 }: SubscriptionCardProps) => {
-  console.log(name, id, price, currency, billing);
-
   const router = useRouter();
 
   return (
     <Pressable
-      onPress={() => router.push(`/subscription/${id}`)}
+      onPress={() =>
+        router.push({
+          pathname: "/subscription/[id]",
+          params: {
+            id,
+            name,
+            plan,
+            category,
+            paymentMethod,
+            status,
+            startDate,
+            price: String(price),
+            currency,
+            billing,
+            renewalDate,
+            color,
+            frequency,
+          },
+        })
+      }
       className="mx-2 h-[112px] flex-row items-center rounded-3xl border border-outline-variant bg-card px-5 mb-5"
     >
       {/* Left icon circle */}

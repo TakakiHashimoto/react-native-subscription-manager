@@ -1,5 +1,5 @@
-import "@/global.css";
 import { RouteLoading } from "@/components/RouteLoading";
+import "@/global.css";
 import { useAuth } from "@clerk/expo";
 import { Redirect, Stack } from "expo-router";
 
